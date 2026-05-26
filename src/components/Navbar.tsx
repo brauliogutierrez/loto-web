@@ -4,10 +4,11 @@ import { Menu, X } from 'lucide-react'
 import lotoLogo from '../assets/loto.png'
 
 const navLinks = [
-  { to: '/',          label: 'Inicio' },
-  { to: '/nosotras',  label: 'Nosotras' },
-  { to: '/servicios', label: 'Servicios' },
-  { to: '/contacto',  label: 'Contacto' },
+  { to: '/',                  label: 'Inicio' },
+  { to: '/nosotras',          label: 'Nosotras' },
+  { to: '/servicios',         label: 'Servicios' },
+  { to: '/servicios-hombres', label: 'Servicios Hombres' },
+  { to: '/contacto',          label: 'Contacto' },
 ]
 
 export default function Navbar() {
@@ -50,7 +51,16 @@ export default function Navbar() {
         justifyContent: 'space-between',
       }}>
         {/* Logo */}
-        <Link to="/" aria-label="Estética Loto — Ir a inicio" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <Link
+          to="/"
+          aria-label="Estética Loto — Ir a inicio"
+          style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}
+          onClick={() => {
+            if (location.pathname === '/') {
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+            }
+          }}
+        >
           <img src={lotoLogo} alt="" style={{ height: '40px', width: 'auto', objectFit: 'contain' }} />
           <span style={{
             fontFamily: 'var(--font-serif)',
@@ -86,6 +96,11 @@ export default function Navbar() {
                 }}
                 onMouseEnter={e => { if (!active) (e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-rose-dark)' }}
                 onMouseLeave={e => { if (!active) (e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-charcoal)' }}
+                onClick={() => {
+                  if (active) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                  }
+                }}
               >
                 {label}
               </Link>
@@ -157,24 +172,33 @@ export default function Navbar() {
           borderTop: '1px solid var(--color-blush)',
         }}
       >
-        {navLinks.map(({ to, label }) => (
-          <Link
-            key={to}
-            to={to}
-            aria-current={location.pathname === to ? 'page' : undefined}
-            style={{
-              textDecoration: 'none',
-              fontFamily: 'var(--font-sans)',
-              fontSize: '1rem',
-              fontWeight: 500,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
-              color: location.pathname === to ? 'var(--color-rose-dark)' : 'var(--color-charcoal)',
-            }}
-          >
-            {label}
-          </Link>
-        ))}
+        {navLinks.map(({ to, label }) => {
+          const active = location.pathname === to
+          return (
+            <Link
+              key={to}
+              to={to}
+              aria-current={active ? 'page' : undefined}
+              style={{
+                textDecoration: 'none',
+                fontFamily: 'var(--font-sans)',
+                fontSize: '1rem',
+                fontWeight: 500,
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+                color: active ? 'var(--color-rose-dark)' : 'var(--color-charcoal)',
+              }}
+              onClick={() => {
+                if (active) {
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                  setOpen(false)
+                }
+              }}
+            >
+              {label}
+            </Link>
+          )
+        })}
         <a
           href="https://www.fresha.com/es/lvp/estetica-loto-calle-30-de-mayo-san-pedro-7xN07q"
           target="_blank"

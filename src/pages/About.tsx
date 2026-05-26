@@ -46,10 +46,10 @@ export default function About() {
             <p style={{ fontSize: '0.78rem', fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-gold)', marginBottom: '16px' }}>Quiénes somos</p>
             <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', color: 'var(--color-charcoal)', marginBottom: '24px' }}>Cuidado personal con la calidez y profesionalidad de siempre</h2>
             <p style={{ fontSize: '0.95rem', color: 'var(--color-muted)', lineHeight: 1.85, marginBottom: '20px' }}>
-              Todo comenzó con Sofía Martín, nuestra fundadora, con la visión de traer a Breña Alta una experiencia de estética avanzada y cuidado personal verdaderamente profesional, cercana y personalizada. Desde el primer día, Estética Loto ha sido sinónimo de excelencia y trato familiar.
+              Todo comenzó con Nohemí Pérez, nuestra fundadora, con la visión de traer a Breña Alta una experiencia de estética avanzada y cuidado personal verdaderamente profesional, cercana y personalizada. Desde el primer día, Estética Loto ha sido sinónimo de excelencia y trato familiar.
             </p>
             <p style={{ fontSize: '0.95rem', color: 'var(--color-muted)', lineHeight: 1.85, marginBottom: '32px' }}>
-              Hoy junto con Yenny Fernandez CEO de estética Loto contamos con un equipo de especialistas tituladas, enfocadas en aparatología estética, tratamientos corporales avanzados, drenajes linfáticos, microblading y cuidado de uñas. Cada una de nosotras aporta una perspectiva única que enriquece la experiencia en nuestro centro.
+              Hoy junto con Yeinnys Fernández, CEO de Estética Loto, contamos con un equipo de especialistas tituladas, enfocadas en aparatología estética, tratamientos corporales avanzados, drenajes linfáticos, microblading y cuidado de uñas. Cada una de nosotras aporta una perspectiva única que enriquece la experiencia en nuestro centro.
             </p>
             <div style={{ display: 'flex', gap: '40px', flexWrap: 'wrap' }}>
               {[['2012', 'Año de fundación'], ['100%', 'Clientes satisfechas'], ['4', 'Especialistas']].map(([num, lbl]) => (

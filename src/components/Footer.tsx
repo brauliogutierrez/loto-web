@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Phone, MapPin } from 'lucide-react'
 import lotoLogo from '../assets/loto.png'
 import logoFacebook from '../assets/LogoFacebook.webp'
@@ -6,6 +6,7 @@ import logoIG from '../assets/LogoIG.webp'
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const location = useLocation()
 
   return (
     <footer role="contentinfo" style={{ background: 'var(--color-charcoal)', color: 'rgba(255,255,255,0.75)', fontFamily: 'var(--font-sans)' }}>
@@ -14,10 +15,19 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+            <Link
+              to="/"
+              aria-label="Estética Loto — Ir a inicio"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '16px', textDecoration: 'none', color: '#fff' }}
+              onClick={() => {
+                if (location.pathname === '/') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }
+              }}
+            >
               <img src={lotoLogo} alt="" style={{ height: '36px', width: 'auto', objectFit: 'contain' }} />
               <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: '#fff', letterSpacing: '0.04em' }}>Estética Loto</span>
-            </div>
+            </Link>
             <p style={{ fontSize: '0.875rem', lineHeight: 1.8, maxWidth: '240px' }}>
               Tu centro de estética avanzada y bienestar en Breña Alta. Tratamientos personalizados para realzar tu belleza natural.
             </p>
@@ -39,15 +49,28 @@ export default function Footer() {
                 { to: '/', label: 'Inicio' },
                 { to: '/nosotras', label: 'Nosotras' },
                 { to: '/servicios', label: 'Servicios' },
+                { to: '/servicios-hombres', label: 'Servicios Hombres' },
                 { to: '/contacto', label: 'Contacto' },
-              ].map(({ to, label }) => (
-                <li key={to}>
-                  <Link to={to} style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '0.875rem', transition: 'color 0.2s' }}
-                    onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-gold)'}
-                    onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.7)'}
-                  >{label}</Link>
-                </li>
-              ))}
+              ].map(({ to, label }) => {
+                const active = location.pathname === to
+                return (
+                  <li key={to}>
+                    <Link
+                      to={to}
+                      style={{ color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '0.875rem', transition: 'color 0.2s' }}
+                      onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-gold)'}
+                      onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.7)'}
+                      onClick={() => {
+                        if (active) {
+                          window.scrollTo({ top: 0, behavior: 'smooth' })
+                        }
+                      }}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
 
@@ -55,7 +78,7 @@ export default function Footer() {
           <div>
             <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', color: '#fff', marginBottom: '20px', fontWeight: 400 }}>Servicios</h3>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {['Tratamientos Faciales', 'Tratamientos Corporales', 'Estética Avanzada', 'Manicura & Pedicura', 'Maquillaje Profesional'].map(s => (
+              {['Tratamientos Faciales', 'Tratamientos Corporales', 'Estética Avanzada', 'Manicura & Pedicura', 'Maquillaje Profesional', 'Barbería & Cuidado Masculino'].map(s => (
                 <li key={s} style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)' }}>{s}</li>
               ))}
             </ul>
@@ -75,7 +98,6 @@ export default function Footer() {
                 onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-gold)'}
                 onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.7)'}
               >
-                <Phone size={15} aria-hidden="true" /> WhatsApp: 608 24 26 99
               </a>
               <a href="https://wa.me/34625792337" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'rgba(255,255,255,0.7)', textDecoration: 'none', fontSize: '0.875rem', transition: 'color 0.2s' }}
                 onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-gold)'}
